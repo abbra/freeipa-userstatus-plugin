@@ -24,3 +24,12 @@ Steps to build sample
     $ rpmbuild -ba freeipa-userstatus-plugin.spec
 
 The packages will be in ~/rpmbuild/RPMS/noarch/
+
+Steps to install sample
+
+Install the built packages together, because the plugin, server and client RPMs
+have mutual dependencies - installing a single one of them on its own fails
+with "Failed dependencies":
+
+    $ cd ~/rpmbuild/RPMS/noarch/
+    $ sudo dnf localinstall *.rpm
